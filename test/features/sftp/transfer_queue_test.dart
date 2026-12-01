@@ -72,6 +72,12 @@ class FakeSftpGateway implements SftpGateway {
 
   @override
   Future<void> close() async {}
+
+  @override
+  Future<String> readText(String path) async => '';
+
+  @override
+  Future<void> writeText(String path, String content) async => {};
 }
 
 void main() {

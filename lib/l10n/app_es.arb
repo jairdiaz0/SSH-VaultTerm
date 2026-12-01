@@ -123,6 +123,17 @@
   "sftpDeleted": "Elemento eliminado.",
   "sftpUploadStarted": "Subida en curso.",
   "sftpDownloadStarted": "Descarga en curso.",
+  "sftpEditTitle": "Editar {name}",
+  "@sftpEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sftpEditSaved": "Archivo guardado.",
+  "sftpEditTooLarge": "El archivo es demasiado grande para editarlo aquí (máximo 1 MB).",
+  "sftpEditBinary": "No se puede mostrar este archivo como texto.",
   "advancedSection": "Avanzado",
   "storageStatusAction": "Estado del almacenamiento",
   "storageStatusTitle": "Estado del almacenamiento",
@@ -398,5 +409,194 @@
         "type": "int"
       }
     }
-  }
+  },
+  "terminalCopied": "Texto copiado",
+  "terminalCopyAction": "Copiar",
+  "terminalPasteAction": "Pegar",
+  "terminalSelectAllAction": "Seleccionar todo",
+  "terminalClearAction": "Limpiar pantalla",
+  "terminalSearchHint": "Buscar en el historial",
+  "terminalSearchNoResults": "Sin coincidencias",
+  "terminalSearchMatches": "{current} de {total}",
+  "@terminalSearchMatches": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "terminalSearchPrevious": "Coincidencia anterior",
+  "terminalSearchNext": "Coincidencia siguiente",
+  "terminalSearchClose": "Cerrar búsqueda",
+  "terminalZoomIn": "Aumentar tamaño de letra",
+  "terminalZoomOut": "Reducir tamaño de letra",
+  "terminalZoomReset": "Restablecer tamaño",
+  "terminalReadOnlyOn": "Modo solo lectura activado",
+  "terminalReadOnlyOff": "Modo solo lectura desactivado",
+  "terminalReadOnlyAction": "Modo solo lectura",
+  "terminalKeyboardAction": "Mostrar teclado",
+  "terminalReadOnlyHint": "Bloquea el teclado para solo monitorear la salida.",
+  "terminalReconnectAction": "Reconectar",
+  "terminalCopyOnSelectLabel": "Copiar al seleccionar",
+  "terminalCopyOnSelectHelp": "Copia el texto al portapapeles apenas lo seleccionas.",
+  "connectionFailoverSection": "Red y encendido",
+  "connectionLocalHostLabel": "IP local (LAN)",
+  "connectionRemoteHostLabel": "IP remota / VPN / DDNS",
+  "connectionFailoverSwitch": "Failover automático de red",
+  "connectionFailoverHelp": "Intenta la IP local durante 1,2 s y cambia a la remota si no responde.",
+  "connectionMacLabel": "Dirección MAC (Wake-on-LAN)",
+  "connectionWakeOnLanSwitch": "Mostrar botón Wake-on-LAN",
+  "connectionWakeOnLanHelp": "Envía un Magic Packet para encender el equipo físico antes de conectar.",
+  "connectionEnvironmentLabel": "Etiqueta de entorno",
+  "connectionEnvironmentHomelab": "Homelab",
+  "connectionEnvironmentProduction": "Producción",
+  "connectionEnvironmentStaging": "Pruebas",
+  "connectionEnvironmentNone": "Sin etiqueta",
+  "wakeOnLanAction": "Encender (WoL)",
+  "wakeOnLanSent": "Magic Packet enviado a {mac}.",
+  "@wakeOnLanSent": {
+    "placeholders": {
+      "mac": {"type": "String"}
+    }
+  },
+  "wakeOnLanFailed": "No se pudo enviar el Magic Packet.",
+  "failoverConnectedLan": "LAN",
+  "failoverConnectedRemote": "Remoto",
+  "criticalCommandTitle": "Comando potencialmente destructivo",
+  "criticalCommandBody": "Vas a ejecutar un comando que puede borrar datos o apagar el servidor. Revisa el texto antes de continuar.",
+  "criticalCommandSend": "Enviar de todas formas",
+  "criticalCommandBlocked": "Comando bloqueado por seguridad del entorno.",
+  "snippetsTitle": "Comandos rápidos",
+  "snippetsEmpty": "Aún no hay comandos guardados.",
+  "snippetsAddAction": "Añadir comando",
+  "snippetsEditAction": "Editar comando",
+  "snippetsNameLabel": "Nombre",
+  "snippetsCommandLabel": "Comando",
+  "snippetsRunAction": "Ejecutar",
+  "snippetsInsertAction": "Insertar",
+  "snippetsDeleteAction": "Eliminar",
+  "snippetsVariableHint": "Usa variables entre doble llave para rellenarlas al ejecutar.",
+  "snippetsMissingVariable": "Completa la variable «{name}».",
+  "@snippetsMissingVariable": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "serverAppsTab": "Servidor / Apps",
+  "serverAppsNoDocker": "Este servidor no tiene Docker instalado.",
+  "serverAppsDetecting": "Detectando Docker…",
+  "serverAppsMetricsUnavailable": "El servidor no expone métricas de hardware.",
+  "serverAppsRefresh": "Actualizar",
+  "serverAppsPollingPaused": "Métricas en pausa",
+  "serverAppsLastUpdate": "Actualizado {time}",
+  "@serverAppsLastUpdate": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "serverAppsCpuLabel": "CPU",
+  "serverAppsMemoryLabel": "RAM",
+  "serverAppsTempLabel": "Temp",
+  "serverAppsDiskLabel": "Disco",
+  "serverAppsUnavailable": "No disponible",
+  "serverAppsOtherContainers": "Sin proyecto",
+  "serverAppsNoContainers": "No hay contenedores.",
+  "serverAppsEmptyFiltered": "Ningún contenedor coincide con la búsqueda.",
+  "serverAppsSearchHint": "Buscar por nombre o imagen",
+  "serverAppsClearSearch": "Limpiar búsqueda",
+  "serverAppsFilterAll": "Todos",
+  "serverAppsFilterRunning": "Activos",
+  "serverAppsFilterStopped": "Detenidos",
+  "serverAppsContainerCount": "{count} contenedores",
+  "@serverAppsContainerCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "serverAppsPruneImagesAction": "Liberar imágenes",
+  "serverAppsPruneImagesConfirm": "Se eliminarán las imágenes sin usar. ¿Continuar?",
+  "serverAppsPruneSystemAction": "Limpieza del sistema",
+  "serverAppsPruneSystemConfirm": "Se eliminarán contenedores detenidos, redes sin usar, imágenes colgantes y caché de compilación. Los volúmenes no se tocan. ¿Continuar?",
+  "serverAppsPruneDone": "Espacio liberado.",
+  "serverAppsPruneReclaimable": "Recuperable: {size}",
+  "@serverAppsPruneReclaimable": {
+    "placeholders": {
+      "size": {"type": "String"}
+    }
+  },
+  "serverAppsTunnelsAction": "Túneles locales",
+  "serverAppsTunnelsTitle": "Túneles de {name}",
+  "@serverAppsTunnelsTitle": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "serverAppsTunnelOpen": "Abrir túnel",
+  "serverAppsTunnelClose": "Cerrar túnel",
+  "serverAppsTunnelOrigin": "Origen",
+  "serverAppsTunnelDestination": "Destino",
+  "serverAppsTunnelCopy": "Copiar URL",
+  "serverAppsTunnelCopied": "URL copiada.",
+  "serverAppsTunnelFailed": "No se pudo abrir el túnel.",
+  "serverAppsTunnelNoPorts": "Este contenedor no publica puertos.",
+  "serverAppsDetailsAction": "Detalles",
+  "serverAppsStatsAction": "Métricas",
+  "serverAppsStatsLoading": "Cargando métricas…",
+  "serverAppsInspectTitle": "Detalles de {name}",
+  "@serverAppsInspectTitle": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "serverAppsInspectImage": "Imagen",
+  "serverAppsInspectEnv": "Variables de entorno",
+  "serverAppsInspectMounts": "Montajes",
+  "serverAppsInspectNetworks": "Redes",
+  "serverAppsInspectPorts": "Puertos",
+  "serverAppsInspectLabels": "Etiquetas",
+  "serverAppsInspectCommand": "Comando",
+  "serverAppsInspectHealth": "Salud",
+  "serverAppsInspectEmpty": "No hay detalles disponibles.",
+  "serverAppsRevealSecrets": "Mostrar valores",
+  "serverAppsHideSecrets": "Ocultar valores",
+  "serverAppsCopyAction": "Copiar",
+  "serverAppsCopied": "Copiado.",
+  "containerStatusRunning": "Activo",
+  "containerStatusExited": "Detenido",
+  "containerStatusRestarting": "Reiniciando",
+  "containerStatusPaused": "Pausado",
+  "containerStatusError": "Error",
+  "containerStatusUnknown": "Desconocido",
+  "containerStartAction": "Iniciar",
+  "containerStopAction": "Detener",
+  "containerRestartAction": "Reiniciar",
+  "containerShellAction": "Abrir shell",
+  "containerLogsAction": "Ver logs",
+  "containerConfirmStop": "¿Detener «{name}»? Si es un servicio crítico, puede dejar de responder.",
+  "@containerConfirmStop": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "containerConfirmRestart": "¿Reiniciar «{name}»? Habrá unos segundos sin servicio.",
+  "@containerConfirmRestart": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "containerLogsTitle": "Logs de {name}",
+  "@containerLogsTitle": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "containerLogsFilterHint": "Filtrar (p. ej. error, warn)",
+  "containerLogsEmpty": "El contenedor no tiene logs recientes.",
+  "containerLogsLive": "En directo",
+  "containerLogsStopped": "Transmisión detenida",
+  "containerLogsWaiting": "Esperando salida…",
+  "containerLogsCopyAction": "Copiar",
+  "containerLogsClearAction": "Limpiar",
+  "containerLogsCopied": "Logs copiados.",
+  "serverAppsActionFailed": "La operación falló en el servidor.",
+  "serverAppsSudoRequired": "Este servidor necesita sudo para Docker. Se pedirá la contraseña al ejecutar acciones."
 }

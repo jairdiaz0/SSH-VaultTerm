@@ -15,6 +15,9 @@ class FakeSftpGateway implements SftpGateway {
   final Map<String, List<RemoteEntry>> tree;
   final String homePath;
 
+  /// Text content keyed by remote path, for preview/edit tests.
+  final Map<String, String> textFiles = <String, String>{};
+
   bool failList = false;
   bool closed = false;
   int listCalls = 0;
@@ -115,6 +118,18 @@ class FakeSftpGateway implements SftpGateway {
     downloaded.add(remote);
     local.writeAsStringSync('downloaded:$remote');
     onProgress(10, 10);
+  }
+
+  @override
+  Future<String> readText(String path) async {
+    final content = textFiles[path];
+    if (content == null) throw const AppException(AppErrorCode.sftpNotFound);
+    return content;
+  }
+
+  @override
+  Future<void> writeText(String path, String content) async {
+    textFiles[path] = content;
   }
 
   @override

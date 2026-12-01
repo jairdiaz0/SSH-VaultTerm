@@ -1,20 +1,36 @@
 import 'dart:io' show Platform;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:xterm/xterm.dart';
 
 import '../../../app/error_messages.dart';
 import '../../../app/theme/app_icons.dart';
 import '../../../app/theme/app_tokens.dart';
 import '../../../core/errors/app_exception.dart';
+import '../../../core/network/wake_on_lan.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/models/connection.dart';
 import '../../../shared/widgets/empty_state.dart';
+import '../../server_apps/presentation/server_apps_panel.dart';
 import '../../sftp/presentation/sftp_panel.dart';
 import '../../ssh/domain/ssh_connection_state.dart';
-import '../../terminal/presentation/terminal_key_bar.dart';
+import '../../terminal/presentation/terminal_pane.dart';
 import 'workspace_actions.dart';
 import 'workspace_controller.dart';
+
+/// Extension providing localized connection status strings.
+extension AppLocalizationsExtensions on AppLocalizations {
+  String connectionStatus({required SshConnectionStatus label}) =>
+      switch (label) {
+        SshConnectionStatus.connected => connectionStatusConnected,
+        SshConnectionStatus.connecting ||
+        SshConnectionStatus.awaitingHostKey ||
+        SshConnectionStatus.authenticating => connectionStatusConnecting,
+        SshConnectionStatus.disconnectedUnexpectedly ||
+        SshConnectionStatus.sessionEnded ||
+        SshConnectionStatus.failed => connectionStatusFailed,
+        SshConnectionStatus.disconnected => connectionStatusDisconnected,
+      };
+}
 
 /// View of the open connection: terminal for SSH, file explorer for SFTP.
 /// One connection shows one view; there is no split panel.
@@ -22,9 +38,6 @@ class WorkspacePanel extends StatelessWidget {
   const WorkspacePanel({super.key, required this.controller, this.onDismiss});
 
   final WorkspaceController controller;
-
-  /// Called after the ended session is dismissed, so the shell can close its
-  /// tab instead of leaving an empty workspace behind.
   final VoidCallback? onDismiss;
 
   @override
@@ -49,7 +62,7 @@ class WorkspacePanel extends StatelessWidget {
             Expanded(
               child: ended
                   ? _SessionEnded(controller: controller, onDismiss: onDismiss)
-                  : _content(connection),
+                  : _content(context, connection),
             ),
             SizedBox(
               height: AppSpacing.xl + AppSpacing.sm,
@@ -72,30 +85,57 @@ class WorkspacePanel extends StatelessWidget {
     );
   }
 
-  Widget _content(Connection connection) {
+  Widget _content(BuildContext context, Connection connection) {
     if (connection.connectionType == ConnectionType.sftp) {
       final sftp = controller.sftp;
-      if (sftp == null) return const _FilesUnavailable();
+      if (sftp == null) {
+        if (controller.isBusy) return const _ConnectingView();
+        // A failed attempt is explained by the error banner; everything else
+        // (a manual or unexpected disconnect) lands on the reconnect panel
+        // instead of a blank screen.
+        if (controller.status == SshConnectionStatus.failed) {
+          return const SizedBox.shrink();
+        }
+        return _SessionEnded(controller: controller, onDismiss: onDismiss);
+      }
       return SftpPanel(controller: sftp);
     }
+    final l10n = AppLocalizations.of(context);
+    final serverApps = controller.serverApps;
+    if (controller.showServerApps && serverApps != null) {
+      return ServerAppsPanel(
+        controller: serverApps,
+        l10n: l10n,
+        onRunCommand: (command) {
+          controller.setShowServerApps(false);
+          controller.sendTerminal(
+            command.endsWith('\r') ? command : '$command\r',
+          );
+        },
+      );
+    }
     final terminal = controller.terminal;
-    if (terminal == null) return const SizedBox.shrink();
-    return _TerminalPane(terminal: terminal, onKey: controller.sendTerminal);
+    if (terminal == null) {
+      if (controller.isBusy) return const _ConnectingView();
+      // Same as above: a closed terminal must land on the reconnect panel, not
+      // on an empty black area. A failed attempt keeps its error banner.
+      if (controller.status == SshConnectionStatus.failed) {
+        return const SizedBox.shrink();
+      }
+      return _SessionEnded(controller: controller, onDismiss: onDismiss);
+    }
+    final isTouch = Platform.isAndroid || Platform.isIOS;
+    return TerminalPane(
+      terminal: terminal,
+      onKey: controller.sendTerminal,
+      l10n: l10n,
+      readOnly: controller.readOnly,
+      copyOnSelect: connection.copyOnSelect,
+      guardCommands: connection.environmentTag == 'production',
+      showKeyBar: isTouch,
+      onToggleReadOnly: (value) => controller.readOnly = value,
+    );
   }
-}
-
-extension on AppLocalizations {
-  String connectionStatus({required SshConnectionStatus label}) =>
-      switch (label) {
-        SshConnectionStatus.connected => connectionStatusConnected,
-        SshConnectionStatus.connecting ||
-        SshConnectionStatus.awaitingHostKey ||
-        SshConnectionStatus.authenticating => connectionStatusConnecting,
-        SshConnectionStatus.disconnectedUnexpectedly ||
-        SshConnectionStatus.sessionEnded ||
-        SshConnectionStatus.failed => connectionStatusFailed,
-        SshConnectionStatus.disconnected => connectionStatusDisconnected,
-      };
 }
 
 class _EmptyWorkspace extends StatelessWidget {
@@ -191,65 +231,167 @@ class _WorkspaceHeader extends StatelessWidget {
     final connection = controller.connection!;
     final isSftp = connection.connectionType == ConnectionType.sftp;
     final active = controller.isConnected || controller.isBusy;
-    return Container(
-      height: 52,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      decoration: BoxDecoration(
-        color: context.colors.surfaceContainerLow,
-        border: Border(
-          bottom: BorderSide(color: context.colors.outlineVariant),
-        ),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            isSftp
-                ? (active ? Icons.folder : AppIcons.folder)
-                : (active ? AppIcons.terminal : AppIcons.terminal),
-            size: 18,
-            color: active
-                ? context.colors.secondary
-                : context.colors.onSurfaceVariant,
+    final serverApps = controller.serverApps;
+    final showApps = active && (serverApps?.isAvailable ?? false);
+    final tagColor = _environmentColor(context, connection.environmentTag);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 560;
+        final density = compact ? VisualDensity.compact : null;
+        return Container(
+          height: 52,
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? AppSpacing.sm : AppSpacing.md,
           ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  connection.name,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+          decoration: BoxDecoration(
+            color: context.colors.surfaceContainerLow,
+            border: Border(
+              bottom: BorderSide(color: context.colors.outlineVariant),
+              left: BorderSide(color: tagColor ?? Colors.transparent, width: 4),
+            ),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                isSftp
+                    ? (active ? Icons.folder : AppIcons.folder)
+                    : (active ? AppIcons.terminal : AppIcons.terminal),
+                size: 18,
+                color: active
+                    ? context.colors.secondary
+                    : context.colors.onSurfaceVariant,
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      connection.name,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                    Text(
+                      '${connection.username}@${connection.hostname}:${connection.port}',
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
                 ),
-                Text(
-                  '${connection.username}@${connection.hostname}:${connection.port}',
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall,
+              ),
+              if (showApps) ...[
+                IconButton(
+                  key: const Key('workspace-terminal-view'),
+                  tooltip: l10n.terminalTab,
+                  iconSize: 18,
+                  visualDensity: density,
+                  color: controller.showServerApps
+                      ? null
+                      : context.colors.secondary,
+                  icon: const Icon(AppIcons.terminal),
+                  onPressed: () => controller.setShowServerApps(false),
+                ),
+                IconButton(
+                  key: const Key('workspace-apps-view'),
+                  tooltip: l10n.serverAppsTab,
+                  iconSize: 18,
+                  visualDensity: density,
+                  color: controller.showServerApps
+                      ? context.colors.secondary
+                      : null,
+                  icon: const Icon(AppIcons.grid),
+                  onPressed: () => controller.setShowServerApps(true),
                 ),
               ],
-            ),
+              if (active)
+                IconButton(
+                  key: const Key('workspace-readonly'),
+                  tooltip: l10n.terminalReadOnlyAction,
+                  iconSize: 18,
+                  visualDensity: density,
+                  color: controller.readOnly ? context.colors.error : null,
+                  icon: Icon(
+                    controller.readOnly
+                        ? AppIcons.lock
+                        : Icons.lock_open_rounded,
+                  ),
+                  onPressed: () => controller.readOnly = !controller.readOnly,
+                ),
+              if (!active &&
+                  connection.enableWakeOnLan &&
+                  (connection.macAddress ?? '').isNotEmpty)
+                IconButton(
+                  key: const Key('wake-on-lan-button'),
+                  tooltip: l10n.wakeOnLanAction,
+                  iconSize: 18,
+                  visualDensity: density,
+                  icon: const Icon(AppIcons.radioOn),
+                  onPressed: () => _wake(context, l10n, connection.macAddress!),
+                ),
+              if (!active && !controller.hasEnded)
+                compact
+                    ? IconButton(
+                        key: const Key('reconnect-button'),
+                        tooltip: l10n.reconnectAction,
+                        iconSize: 18,
+                        visualDensity: density,
+                        icon: const Icon(AppIcons.refresh),
+                        onPressed: () =>
+                            connectAndExplain(context, controller, connection),
+                      )
+                    : TextButton.icon(
+                        key: const Key('reconnect-button'),
+                        onPressed: () =>
+                            connectAndExplain(context, controller, connection),
+                        icon: const Icon(AppIcons.refresh, size: 16),
+                        label: Text(l10n.reconnectAction),
+                      ),
+              if (active)
+                compact
+                    ? IconButton(
+                        key: const Key('disconnect-button'),
+                        tooltip: l10n.disconnectAction,
+                        iconSize: 18,
+                        visualDensity: density,
+                        icon: const Icon(AppIcons.linkOff, size: 16),
+                        onPressed: controller.close,
+                      )
+                    : TextButton.icon(
+                        key: const Key('disconnect-button'),
+                        onPressed: controller.close,
+                        icon: const Icon(AppIcons.linkOff, size: 16),
+                        label: Text(l10n.disconnectAction),
+                      ),
+            ],
           ),
-          if (!active && !controller.hasEnded)
-            TextButton.icon(
-              key: const Key('reconnect-button'),
-              onPressed: () =>
-                  connectAndExplain(context, controller, connection),
-              icon: const Icon(AppIcons.refresh, size: 16),
-              label: Text(l10n.reconnectAction),
-            ),
-          if (active)
-            TextButton.icon(
-              key: const Key('disconnect-button'),
-              onPressed: controller.close,
-              icon: const Icon(AppIcons.linkOff, size: 16),
-              label: Text(l10n.disconnectAction),
-            ),
-        ],
-      ),
+        );
+      },
     );
   }
+
+  Future<void> _wake(
+    BuildContext context,
+    AppLocalizations l10n,
+    String mac,
+  ) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    try {
+      await sendMagicPacket(mac);
+      messenger?.showSnackBar(SnackBar(content: Text(l10n.wakeOnLanSent(mac))));
+    } on Object {
+      messenger?.showSnackBar(SnackBar(content: Text(l10n.wakeOnLanFailed)));
+    }
+  }
 }
+
+/// Tinted stripe that identifies the environment of a server at a glance.
+Color? _environmentColor(BuildContext context, String? tag) => switch (tag) {
+  'homelab' => context.tokens.success,
+  'production' => context.colors.error,
+  'staging' => context.tokens.warning,
+  _ => null,
+};
 
 class _ErrorBanner extends StatelessWidget {
   const _ErrorBanner({required this.code});
@@ -283,48 +425,20 @@ class _ErrorBanner extends StatelessWidget {
   }
 }
 
-class _TerminalPane extends StatelessWidget {
-  const _TerminalPane({required this.terminal, required this.onKey});
-
-  final Terminal terminal;
-  final void Function(String data) onKey;
-
-  /// The touch key bar is for mobile soft keyboards; desktop keyboards already
-  /// produce every sequence natively.
-  static bool get _showKeyBar => Platform.isAndroid || Platform.isIOS;
-
-  @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: context.colors.surface,
-    child: Column(
-      children: [
-        Expanded(
-          child: TerminalView(
-            terminal,
-            theme: context.tokens.terminalTheme,
-            textStyle: context.tokens.terminalStyle,
-            padding: const EdgeInsets.all(AppSpacing.sm),
-            autofocus: true,
-            // Desktop must read raw key events: the IME text path of xterm
-            // 4.0.0 does not deliver printable characters on Windows.
-            hardwareKeyboardOnly: !_showKeyBar,
-          ),
-        ),
-        if (_showKeyBar) TerminalKeyBar(onInput: onKey),
-      ],
-    ),
-  );
-}
-
-class _FilesUnavailable extends StatelessWidget {
-  const _FilesUnavailable();
+class _ConnectingView extends StatelessWidget {
+  const _ConnectingView();
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     return ColoredBox(
       color: context.colors.surfaceContainerLow,
-      child: EmptyState(icon: AppIcons.folderOff, title: l10n.sftpOpenFailed),
+      child: const Center(
+        child: SizedBox(
+          width: 24,
+          height: 24,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      ),
     );
   }
 }

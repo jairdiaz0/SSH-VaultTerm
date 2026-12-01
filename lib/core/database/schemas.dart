@@ -42,7 +42,7 @@ abstract final class CatalogSchema {
 /// Schema of a per-profile encrypted database. One file per profile, one key
 /// per profile, stored only in the platform secret store.
 abstract final class ProfileSchema {
-  static const runner = MigrationRunner(migrations: [_v1, _v2]);
+  static const runner = MigrationRunner(migrations: [_v1, _v2, _v3]);
 
   static const _v1 = <String>[
     '''
@@ -105,5 +105,17 @@ abstract final class ProfileSchema {
   static const _v2 = <String>[
     'ALTER TABLE connections ADD COLUMN connection_type TEXT NOT NULL '
         "DEFAULT 'ssh' CHECK (connection_type IN ('ssh', 'sftp'))",
+  ];
+
+  /// v3: connection conveniences — failover, WoL, environment tag, terminal prefs.
+  static const _v3 = <String>[
+    'ALTER TABLE connections ADD COLUMN local_hostname TEXT',
+    'ALTER TABLE connections ADD COLUMN remote_hostname TEXT',
+    'ALTER TABLE connections ADD COLUMN mac_address TEXT',
+    'ALTER TABLE connections ADD COLUMN environment_tag TEXT',
+    'ALTER TABLE connections ADD COLUMN enable_failover INTEGER NOT NULL DEFAULT 0 CHECK (enable_failover IN (0, 1))',
+    'ALTER TABLE connections ADD COLUMN enable_wake_on_lan INTEGER NOT NULL DEFAULT 0 CHECK (enable_wake_on_lan IN (0, 1))',
+    'ALTER TABLE connections ADD COLUMN copy_on_select INTEGER NOT NULL DEFAULT 0 CHECK (copy_on_select IN (0, 1))',
+    'ALTER TABLE connections ADD COLUMN read_only_mode INTEGER NOT NULL DEFAULT 0 CHECK (read_only_mode IN (0, 1))',
   ];
 }

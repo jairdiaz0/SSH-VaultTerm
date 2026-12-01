@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_palette.dart';
 import 'app_tokens.dart';
+import 'server_apps_palette.dart';
 
 /// Light and dark themes built by hand from [AppPalette] (not `fromSeed`).
 ///
@@ -35,7 +36,7 @@ abstract final class AppTheme {
 
     return base.copyWith(
       colorScheme: scheme,
-      extensions: [tokens],
+      extensions: [tokens, ServerAppsPalette.forBrightness(palette.brightness)],
       scaffoldBackgroundColor: palette.background,
       canvasColor: palette.background,
       dividerColor: palette.border,

@@ -65,6 +65,15 @@ class _ConnectionFormDialogState extends State<ConnectionFormDialog> {
   late final TextEditingController _description = TextEditingController(
     text: _existing?.description ?? '',
   );
+  late final TextEditingController _localHost = TextEditingController(
+    text: _existing?.localHostname ?? '',
+  );
+  late final TextEditingController _remoteHost = TextEditingController(
+    text: _existing?.remoteHostname ?? '',
+  );
+  late final TextEditingController _macAddress = TextEditingController(
+    text: _existing?.macAddress ?? '',
+  );
 
   late AuthenticationType _authType =
       _existing?.authType ?? AuthenticationType.password;
@@ -72,6 +81,11 @@ class _ConnectionFormDialogState extends State<ConnectionFormDialog> {
       _existing?.connectionType ?? ConnectionType.ssh;
   late String? _collectionId = _existing?.collectionId;
   late bool _favorite = _existing?.favorite ?? false;
+  late String? _environmentTag = _existing?.environmentTag;
+  late bool _enableFailover = _existing?.enableFailover ?? false;
+  late bool _enableWakeOnLan = _existing?.enableWakeOnLan ?? false;
+  late bool _copyOnSelect = _existing?.copyOnSelect ?? false;
+  late bool _readOnlyMode = _existing?.readOnlyMode ?? false;
   String? _privateKeyPem;
   String? _keyStatus;
   String? _error;
@@ -95,6 +109,9 @@ class _ConnectionFormDialogState extends State<ConnectionFormDialog> {
       _password,
       _passphrase,
       _description,
+      _localHost,
+      _remoteHost,
+      _macAddress,
     ]) {
       controller.dispose();
     }
@@ -239,6 +256,9 @@ class _ConnectionFormDialogState extends State<ConnectionFormDialog> {
       final now = DateTime.now();
       final connections = widget.controller.session.connections;
       final description = _description.text.trim();
+      final localHost = _localHost.text.trim();
+      final remoteHost = _remoteHost.text.trim();
+      final macAddress = _macAddress.text.trim();
       final connection = Connection(
         id: _existing?.id ?? const Uuid().v4(),
         collectionId: _collectionId,
@@ -255,6 +275,14 @@ class _ConnectionFormDialogState extends State<ConnectionFormDialog> {
         position: _existing?.position ?? connections.nextPosition(),
         createdAt: _existing?.createdAt ?? now,
         updatedAt: now,
+        localHostname: localHost.isEmpty ? null : localHost,
+        remoteHostname: remoteHost.isEmpty ? null : remoteHost,
+        macAddress: macAddress.isEmpty ? null : macAddress,
+        environmentTag: _environmentTag,
+        enableFailover: _enableFailover,
+        enableWakeOnLan: _enableWakeOnLan,
+        copyOnSelect: _copyOnSelect,
+        readOnlyMode: _readOnlyMode,
       );
       if (_existing == null) {
         connections.insert(connection);
@@ -481,6 +509,91 @@ class _ConnectionFormDialogState extends State<ConnectionFormDialog> {
                 value: _favorite,
                 onChanged: (value) => setState(() => _favorite = value),
                 title: Text(l10n.favoriteLabel),
+                contentPadding: EdgeInsets.zero,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                l10n.connectionFailoverSection,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              _field(
+                key: 'connection-local-host-field',
+                controller: _localHost,
+                label: l10n.connectionLocalHostLabel,
+                keyboardType: TextInputType.url,
+              ),
+              const SizedBox(height: 12),
+              _field(
+                key: 'connection-remote-host-field',
+                controller: _remoteHost,
+                label: l10n.connectionRemoteHostLabel,
+                keyboardType: TextInputType.url,
+              ),
+              SwitchListTile(
+                key: const Key('connection-failover-switch'),
+                value: _enableFailover,
+                onChanged: (value) => setState(() => _enableFailover = value),
+                title: Text(l10n.connectionFailoverSwitch),
+                subtitle: Text(l10n.connectionFailoverHelp),
+                contentPadding: EdgeInsets.zero,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              _field(
+                key: 'connection-mac-field',
+                controller: _macAddress,
+                label: l10n.connectionMacLabel,
+              ),
+              SwitchListTile(
+                key: const Key('connection-wol-switch'),
+                value: _enableWakeOnLan,
+                onChanged: (value) => setState(() => _enableWakeOnLan = value),
+                title: Text(l10n.connectionWakeOnLanSwitch),
+                subtitle: Text(l10n.connectionWakeOnLanHelp),
+                contentPadding: EdgeInsets.zero,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              DropdownButtonFormField<String?>(
+                key: const Key('connection-environment-field'),
+                initialValue: _environmentTag,
+                decoration: InputDecoration(
+                  labelText: l10n.connectionEnvironmentLabel,
+                ),
+                items: [
+                  DropdownMenuItem<String?>(
+                    value: null,
+                    child: Text(l10n.connectionEnvironmentNone),
+                  ),
+                  DropdownMenuItem<String?>(
+                    value: 'homelab',
+                    child: Text(l10n.connectionEnvironmentHomelab),
+                  ),
+                  DropdownMenuItem<String?>(
+                    value: 'production',
+                    child: Text(l10n.connectionEnvironmentProduction),
+                  ),
+                  DropdownMenuItem<String?>(
+                    value: 'staging',
+                    child: Text(l10n.connectionEnvironmentStaging),
+                  ),
+                ],
+                onChanged: (value) => setState(() => _environmentTag = value),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              SwitchListTile(
+                key: const Key('connection-copy-on-select-switch'),
+                value: _copyOnSelect,
+                onChanged: (value) => setState(() => _copyOnSelect = value),
+                title: Text(l10n.terminalCopyOnSelectLabel),
+                subtitle: Text(l10n.terminalCopyOnSelectHelp),
+                contentPadding: EdgeInsets.zero,
+              ),
+              SwitchListTile(
+                key: const Key('connection-read-only-switch'),
+                value: _readOnlyMode,
+                onChanged: (value) => setState(() => _readOnlyMode = value),
+                title: Text(l10n.terminalReadOnlyAction),
+                subtitle: Text(l10n.terminalReadOnlyHint),
                 contentPadding: EdgeInsets.zero,
               ),
               if (_error != null)

@@ -37,8 +37,8 @@ void main() {
 
     final version = ProfileSchema.runner.apply(db);
 
-    expect(version, 2);
-    expect(ProfileSchema.runner.targetVersion, 2);
+    expect(version, 3);
+    expect(ProfileSchema.runner.targetVersion, 3);
     final row = db.select('SELECT connection_type FROM connections').first;
     expect(row['connection_type'], 'ssh');
   });

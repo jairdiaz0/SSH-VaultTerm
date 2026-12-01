@@ -200,4 +200,26 @@ void main() {
     expect(find.byKey(Key('transfer-status-${task.id}')), findsOneWidget);
     expect(find.text('Finalizada'), findsOneWidget);
   });
+
+  testWidgets('quick edit opens, saves and writes the file back', (tester) async {
+    final gateway = populatedGateway();
+    gateway.textFiles['/home/test/notes.txt'] = 'old content';
+    await pumpPanel(tester, gateway);
+
+    await tester.tap(find.byKey(const Key('sftp-entry-menu-notes.txt')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('sftp-edit-menu-notes.txt')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('sftp-editor-field')), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const Key('sftp-editor-field')),
+      'new content',
+    );
+    await tester.tap(find.byKey(const Key('sftp-editor-save')));
+    await tester.pumpAndSettle();
+
+    expect(gateway.textFiles['/home/test/notes.txt'], 'new content');
+    expect(find.byKey(const Key('sftp-editor-field')), findsNothing);
+  });
 }

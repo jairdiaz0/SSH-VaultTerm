@@ -46,6 +46,15 @@ class Connection {
     required this.position,
     required this.createdAt,
     required this.updatedAt,
+    // Phase 1: Failover, WoL, environment, terminal preferences
+    this.localHostname,
+    this.remoteHostname,
+    this.macAddress,
+    this.environmentTag,
+    this.enableFailover = false,
+    this.enableWakeOnLan = false,
+    this.copyOnSelect = false,
+    this.readOnlyMode = false,
   });
 
   final String id;
@@ -66,6 +75,30 @@ class Connection {
   final DateTime createdAt;
   final DateTime updatedAt;
 
+  /// Optional local LAN hostname/IP for failover (e.g., 192.168.1.50).
+  final String? localHostname;
+
+  /// Optional remote/VPN/DDNS hostname/IP for failover (e.g., Tailscale, ZeroTier, domain).
+  final String? remoteHostname;
+
+  /// Optional MAC address for Wake-on-LAN.
+  final String? macAddress;
+
+  /// Environment tag for visual identification: 'homelab', 'production', 'staging', or custom.
+  final String? environmentTag;
+
+  /// When true, try localHostname first (1200ms), then fall back to remoteHostname.
+  final bool enableFailover;
+
+  /// When true, show Wake-on-LAN button in the connection header.
+  final bool enableWakeOnLan;
+
+  /// When true, copy to clipboard immediately on text selection (mouse up).
+  final bool copyOnSelect;
+
+  /// When true, block keyboard input (read-only monitoring mode).
+  final bool readOnlyMode;
+
   Map<String, Object?> toRow() => {
     'id': id,
     'collection_id': collectionId,
@@ -82,6 +115,14 @@ class Connection {
     'position': position,
     'created_at': createdAt.millisecondsSinceEpoch,
     'updated_at': updatedAt.millisecondsSinceEpoch,
+    'local_hostname': localHostname,
+    'remote_hostname': remoteHostname,
+    'mac_address': macAddress,
+    'environment_tag': environmentTag,
+    'enable_failover': enableFailover ? 1 : 0,
+    'enable_wake_on_lan': enableWakeOnLan ? 1 : 0,
+    'copy_on_select': copyOnSelect ? 1 : 0,
+    'read_only_mode': readOnlyMode ? 1 : 0,
   };
 
   static Connection fromRow(Row row) => Connection(
@@ -102,6 +143,14 @@ class Connection {
     position: row['position'] as int,
     createdAt: DateTime.fromMillisecondsSinceEpoch(row['created_at'] as int),
     updatedAt: DateTime.fromMillisecondsSinceEpoch(row['updated_at'] as int),
+    localHostname: row['local_hostname'] as String?,
+    remoteHostname: row['remote_hostname'] as String?,
+    macAddress: row['mac_address'] as String?,
+    environmentTag: row['environment_tag'] as String?,
+    enableFailover: (row['enable_failover'] as int) == 1,
+    enableWakeOnLan: (row['enable_wake_on_lan'] as int) == 1,
+    copyOnSelect: (row['copy_on_select'] as int) == 1,
+    readOnlyMode: (row['read_only_mode'] as int) == 1,
   );
 
   Map<String, Object?> toJson() => {
@@ -120,6 +169,14 @@ class Connection {
     'position': position,
     'createdAt': createdAt.toIso8601String(),
     'updatedAt': updatedAt.toIso8601String(),
+    'localHostname': localHostname,
+    'remoteHostname': remoteHostname,
+    'macAddress': macAddress,
+    'environmentTag': environmentTag,
+    'enableFailover': enableFailover,
+    'enableWakeOnLan': enableWakeOnLan,
+    'copyOnSelect': copyOnSelect,
+    'readOnlyMode': readOnlyMode,
   };
 
   static Connection fromJson(Map<String, Object?> json) => Connection(
@@ -140,6 +197,14 @@ class Connection {
     position: json['position']! as int,
     createdAt: DateTime.parse(json['createdAt']! as String),
     updatedAt: DateTime.parse(json['updatedAt']! as String),
+    localHostname: json['localHostname'] as String?,
+    remoteHostname: json['remoteHostname'] as String?,
+    macAddress: json['macAddress'] as String?,
+    environmentTag: json['environmentTag'] as String?,
+    enableFailover: json['enableFailover'] as bool? ?? false,
+    enableWakeOnLan: json['enableWakeOnLan'] as bool? ?? false,
+    copyOnSelect: json['copyOnSelect'] as bool? ?? false,
+    readOnlyMode: json['readOnlyMode'] as bool? ?? false,
   );
 
   Connection copyWith({
@@ -156,6 +221,14 @@ class Connection {
     bool? favorite,
     int? position,
     DateTime? updatedAt,
+    String? localHostname,
+    String? remoteHostname,
+    String? macAddress,
+    String? environmentTag,
+    bool? enableFailover,
+    bool? enableWakeOnLan,
+    bool? copyOnSelect,
+    bool? readOnlyMode,
   }) => Connection(
     id: id,
     collectionId: collectionId ?? this.collectionId,
@@ -172,5 +245,13 @@ class Connection {
     position: position ?? this.position,
     createdAt: createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
+    localHostname: localHostname ?? this.localHostname,
+    remoteHostname: remoteHostname ?? this.remoteHostname,
+    macAddress: macAddress ?? this.macAddress,
+    environmentTag: environmentTag ?? this.environmentTag,
+    enableFailover: enableFailover ?? this.enableFailover,
+    enableWakeOnLan: enableWakeOnLan ?? this.enableWakeOnLan,
+    copyOnSelect: copyOnSelect ?? this.copyOnSelect,
+    readOnlyMode: readOnlyMode ?? this.readOnlyMode,
   );
 }

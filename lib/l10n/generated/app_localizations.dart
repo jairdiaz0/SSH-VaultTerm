@@ -623,6 +623,30 @@ abstract class AppLocalizations {
   /// **'Descarga en curso.'**
   String get sftpDownloadStarted;
 
+  /// No description provided for @sftpEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar {name}'**
+  String sftpEditTitle(String name);
+
+  /// No description provided for @sftpEditSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivo guardado.'**
+  String get sftpEditSaved;
+
+  /// No description provided for @sftpEditTooLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'El archivo es demasiado grande para editarlo aquí (máximo 1 MB).'**
+  String get sftpEditTooLarge;
+
+  /// No description provided for @sftpEditBinary.
+  ///
+  /// In es, this message translates to:
+  /// **'No se puede mostrar este archivo como texto.'**
+  String get sftpEditBinary;
+
   /// No description provided for @advancedSection.
   ///
   /// In es, this message translates to:
@@ -1606,6 +1630,804 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'{count, plural, =0{Ningún servidor} =1{1 servidor} other{{count} servidores}}'**
   String serversCount(int count);
+
+  /// No description provided for @terminalCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto copiado'**
+  String get terminalCopied;
+
+  /// No description provided for @terminalCopyAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar'**
+  String get terminalCopyAction;
+
+  /// No description provided for @terminalPasteAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Pegar'**
+  String get terminalPasteAction;
+
+  /// No description provided for @terminalSelectAllAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Seleccionar todo'**
+  String get terminalSelectAllAction;
+
+  /// No description provided for @terminalClearAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpiar pantalla'**
+  String get terminalClearAction;
+
+  /// No description provided for @terminalSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar en el historial'**
+  String get terminalSearchHint;
+
+  /// No description provided for @terminalSearchNoResults.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin coincidencias'**
+  String get terminalSearchNoResults;
+
+  /// No description provided for @terminalSearchMatches.
+  ///
+  /// In es, this message translates to:
+  /// **'{current} de {total}'**
+  String terminalSearchMatches(int current, int total);
+
+  /// No description provided for @terminalSearchPrevious.
+  ///
+  /// In es, this message translates to:
+  /// **'Coincidencia anterior'**
+  String get terminalSearchPrevious;
+
+  /// No description provided for @terminalSearchNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Coincidencia siguiente'**
+  String get terminalSearchNext;
+
+  /// No description provided for @terminalSearchClose.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar búsqueda'**
+  String get terminalSearchClose;
+
+  /// No description provided for @terminalZoomIn.
+  ///
+  /// In es, this message translates to:
+  /// **'Aumentar tamaño de letra'**
+  String get terminalZoomIn;
+
+  /// No description provided for @terminalZoomOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Reducir tamaño de letra'**
+  String get terminalZoomOut;
+
+  /// No description provided for @terminalZoomReset.
+  ///
+  /// In es, this message translates to:
+  /// **'Restablecer tamaño'**
+  String get terminalZoomReset;
+
+  /// No description provided for @terminalReadOnlyOn.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo solo lectura activado'**
+  String get terminalReadOnlyOn;
+
+  /// No description provided for @terminalReadOnlyOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo solo lectura desactivado'**
+  String get terminalReadOnlyOff;
+
+  /// No description provided for @terminalReadOnlyAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo solo lectura'**
+  String get terminalReadOnlyAction;
+
+  /// No description provided for @terminalKeyboardAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar teclado'**
+  String get terminalKeyboardAction;
+
+  /// No description provided for @terminalReadOnlyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloquea el teclado para solo monitorear la salida.'**
+  String get terminalReadOnlyHint;
+
+  /// No description provided for @terminalReconnectAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Reconectar'**
+  String get terminalReconnectAction;
+
+  /// No description provided for @terminalCopyOnSelectLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar al seleccionar'**
+  String get terminalCopyOnSelectLabel;
+
+  /// No description provided for @terminalCopyOnSelectHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Copia el texto al portapapeles apenas lo seleccionas.'**
+  String get terminalCopyOnSelectHelp;
+
+  /// No description provided for @connectionFailoverSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Red y encendido'**
+  String get connectionFailoverSection;
+
+  /// No description provided for @connectionLocalHostLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'IP local (LAN)'**
+  String get connectionLocalHostLabel;
+
+  /// No description provided for @connectionRemoteHostLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'IP remota / VPN / DDNS'**
+  String get connectionRemoteHostLabel;
+
+  /// No description provided for @connectionFailoverSwitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Failover automático de red'**
+  String get connectionFailoverSwitch;
+
+  /// No description provided for @connectionFailoverHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Intenta la IP local durante 1,2 s y cambia a la remota si no responde.'**
+  String get connectionFailoverHelp;
+
+  /// No description provided for @connectionMacLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Dirección MAC (Wake-on-LAN)'**
+  String get connectionMacLabel;
+
+  /// No description provided for @connectionWakeOnLanSwitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar botón Wake-on-LAN'**
+  String get connectionWakeOnLanSwitch;
+
+  /// No description provided for @connectionWakeOnLanHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Envía un Magic Packet para encender el equipo físico antes de conectar.'**
+  String get connectionWakeOnLanHelp;
+
+  /// No description provided for @connectionEnvironmentLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiqueta de entorno'**
+  String get connectionEnvironmentLabel;
+
+  /// No description provided for @connectionEnvironmentHomelab.
+  ///
+  /// In es, this message translates to:
+  /// **'Homelab'**
+  String get connectionEnvironmentHomelab;
+
+  /// No description provided for @connectionEnvironmentProduction.
+  ///
+  /// In es, this message translates to:
+  /// **'Producción'**
+  String get connectionEnvironmentProduction;
+
+  /// No description provided for @connectionEnvironmentStaging.
+  ///
+  /// In es, this message translates to:
+  /// **'Pruebas'**
+  String get connectionEnvironmentStaging;
+
+  /// No description provided for @connectionEnvironmentNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin etiqueta'**
+  String get connectionEnvironmentNone;
+
+  /// No description provided for @wakeOnLanAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Encender (WoL)'**
+  String get wakeOnLanAction;
+
+  /// No description provided for @wakeOnLanSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Magic Packet enviado a {mac}.'**
+  String wakeOnLanSent(String mac);
+
+  /// No description provided for @wakeOnLanFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo enviar el Magic Packet.'**
+  String get wakeOnLanFailed;
+
+  /// No description provided for @failoverConnectedLan.
+  ///
+  /// In es, this message translates to:
+  /// **'LAN'**
+  String get failoverConnectedLan;
+
+  /// No description provided for @failoverConnectedRemote.
+  ///
+  /// In es, this message translates to:
+  /// **'Remoto'**
+  String get failoverConnectedRemote;
+
+  /// No description provided for @criticalCommandTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comando potencialmente destructivo'**
+  String get criticalCommandTitle;
+
+  /// No description provided for @criticalCommandBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Vas a ejecutar un comando que puede borrar datos o apagar el servidor. Revisa el texto antes de continuar.'**
+  String get criticalCommandBody;
+
+  /// No description provided for @criticalCommandSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar de todas formas'**
+  String get criticalCommandSend;
+
+  /// No description provided for @criticalCommandBlocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Comando bloqueado por seguridad del entorno.'**
+  String get criticalCommandBlocked;
+
+  /// No description provided for @snippetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comandos rápidos'**
+  String get snippetsTitle;
+
+  /// No description provided for @snippetsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay comandos guardados.'**
+  String get snippetsEmpty;
+
+  /// No description provided for @snippetsAddAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir comando'**
+  String get snippetsAddAction;
+
+  /// No description provided for @snippetsEditAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar comando'**
+  String get snippetsEditAction;
+
+  /// No description provided for @snippetsNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get snippetsNameLabel;
+
+  /// No description provided for @snippetsCommandLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Comando'**
+  String get snippetsCommandLabel;
+
+  /// No description provided for @snippetsRunAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Ejecutar'**
+  String get snippetsRunAction;
+
+  /// No description provided for @snippetsInsertAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Insertar'**
+  String get snippetsInsertAction;
+
+  /// No description provided for @snippetsDeleteAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar'**
+  String get snippetsDeleteAction;
+
+  /// No description provided for @snippetsVariableHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa variables entre doble llave para rellenarlas al ejecutar.'**
+  String get snippetsVariableHint;
+
+  /// No description provided for @snippetsMissingVariable.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa la variable «{name}».'**
+  String snippetsMissingVariable(String name);
+
+  /// No description provided for @serverAppsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Servidor / Apps'**
+  String get serverAppsTab;
+
+  /// No description provided for @serverAppsNoDocker.
+  ///
+  /// In es, this message translates to:
+  /// **'Este servidor no tiene Docker instalado.'**
+  String get serverAppsNoDocker;
+
+  /// No description provided for @serverAppsDetecting.
+  ///
+  /// In es, this message translates to:
+  /// **'Detectando Docker…'**
+  String get serverAppsDetecting;
+
+  /// No description provided for @serverAppsMetricsUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'El servidor no expone métricas de hardware.'**
+  String get serverAppsMetricsUnavailable;
+
+  /// No description provided for @serverAppsRefresh.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar'**
+  String get serverAppsRefresh;
+
+  /// No description provided for @serverAppsPollingPaused.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas en pausa'**
+  String get serverAppsPollingPaused;
+
+  /// No description provided for @serverAppsLastUpdate.
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizado {time}'**
+  String serverAppsLastUpdate(String time);
+
+  /// No description provided for @serverAppsCpuLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'CPU'**
+  String get serverAppsCpuLabel;
+
+  /// No description provided for @serverAppsMemoryLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'RAM'**
+  String get serverAppsMemoryLabel;
+
+  /// No description provided for @serverAppsTempLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Temp'**
+  String get serverAppsTempLabel;
+
+  /// No description provided for @serverAppsDiskLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Disco'**
+  String get serverAppsDiskLabel;
+
+  /// No description provided for @serverAppsUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'No disponible'**
+  String get serverAppsUnavailable;
+
+  /// No description provided for @serverAppsOtherContainers.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin proyecto'**
+  String get serverAppsOtherContainers;
+
+  /// No description provided for @serverAppsNoContainers.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay contenedores.'**
+  String get serverAppsNoContainers;
+
+  /// No description provided for @serverAppsEmptyFiltered.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún contenedor coincide con la búsqueda.'**
+  String get serverAppsEmptyFiltered;
+
+  /// No description provided for @serverAppsSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar por nombre o imagen'**
+  String get serverAppsSearchHint;
+
+  /// No description provided for @serverAppsClearSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpiar búsqueda'**
+  String get serverAppsClearSearch;
+
+  /// No description provided for @serverAppsFilterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get serverAppsFilterAll;
+
+  /// No description provided for @serverAppsFilterRunning.
+  ///
+  /// In es, this message translates to:
+  /// **'Activos'**
+  String get serverAppsFilterRunning;
+
+  /// No description provided for @serverAppsFilterStopped.
+  ///
+  /// In es, this message translates to:
+  /// **'Detenidos'**
+  String get serverAppsFilterStopped;
+
+  /// No description provided for @serverAppsContainerCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} contenedores'**
+  String serverAppsContainerCount(int count);
+
+  /// No description provided for @serverAppsPruneImagesAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Liberar imágenes'**
+  String get serverAppsPruneImagesAction;
+
+  /// No description provided for @serverAppsPruneImagesConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminarán las imágenes sin usar. ¿Continuar?'**
+  String get serverAppsPruneImagesConfirm;
+
+  /// No description provided for @serverAppsPruneSystemAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpieza del sistema'**
+  String get serverAppsPruneSystemAction;
+
+  /// No description provided for @serverAppsPruneSystemConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Se eliminarán contenedores detenidos, redes sin usar, imágenes colgantes y caché de compilación. Los volúmenes no se tocan. ¿Continuar?'**
+  String get serverAppsPruneSystemConfirm;
+
+  /// No description provided for @serverAppsPruneDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Espacio liberado.'**
+  String get serverAppsPruneDone;
+
+  /// No description provided for @serverAppsPruneReclaimable.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperable: {size}'**
+  String serverAppsPruneReclaimable(String size);
+
+  /// No description provided for @serverAppsTunnelsAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Túneles locales'**
+  String get serverAppsTunnelsAction;
+
+  /// No description provided for @serverAppsTunnelsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Túneles de {name}'**
+  String serverAppsTunnelsTitle(String name);
+
+  /// No description provided for @serverAppsTunnelOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir túnel'**
+  String get serverAppsTunnelOpen;
+
+  /// No description provided for @serverAppsTunnelClose.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar túnel'**
+  String get serverAppsTunnelClose;
+
+  /// No description provided for @serverAppsTunnelOrigin.
+  ///
+  /// In es, this message translates to:
+  /// **'Origen'**
+  String get serverAppsTunnelOrigin;
+
+  /// No description provided for @serverAppsTunnelDestination.
+  ///
+  /// In es, this message translates to:
+  /// **'Destino'**
+  String get serverAppsTunnelDestination;
+
+  /// No description provided for @serverAppsTunnelCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar URL'**
+  String get serverAppsTunnelCopy;
+
+  /// No description provided for @serverAppsTunnelCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'URL copiada.'**
+  String get serverAppsTunnelCopied;
+
+  /// No description provided for @serverAppsTunnelFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir el túnel.'**
+  String get serverAppsTunnelFailed;
+
+  /// No description provided for @serverAppsTunnelNoPorts.
+  ///
+  /// In es, this message translates to:
+  /// **'Este contenedor no publica puertos.'**
+  String get serverAppsTunnelNoPorts;
+
+  /// No description provided for @serverAppsDetailsAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles'**
+  String get serverAppsDetailsAction;
+
+  /// No description provided for @serverAppsStatsAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Métricas'**
+  String get serverAppsStatsAction;
+
+  /// No description provided for @serverAppsStatsLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando métricas…'**
+  String get serverAppsStatsLoading;
+
+  /// No description provided for @serverAppsInspectTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalles de {name}'**
+  String serverAppsInspectTitle(String name);
+
+  /// No description provided for @serverAppsInspectImage.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen'**
+  String get serverAppsInspectImage;
+
+  /// No description provided for @serverAppsInspectEnv.
+  ///
+  /// In es, this message translates to:
+  /// **'Variables de entorno'**
+  String get serverAppsInspectEnv;
+
+  /// No description provided for @serverAppsInspectMounts.
+  ///
+  /// In es, this message translates to:
+  /// **'Montajes'**
+  String get serverAppsInspectMounts;
+
+  /// No description provided for @serverAppsInspectNetworks.
+  ///
+  /// In es, this message translates to:
+  /// **'Redes'**
+  String get serverAppsInspectNetworks;
+
+  /// No description provided for @serverAppsInspectPorts.
+  ///
+  /// In es, this message translates to:
+  /// **'Puertos'**
+  String get serverAppsInspectPorts;
+
+  /// No description provided for @serverAppsInspectLabels.
+  ///
+  /// In es, this message translates to:
+  /// **'Etiquetas'**
+  String get serverAppsInspectLabels;
+
+  /// No description provided for @serverAppsInspectCommand.
+  ///
+  /// In es, this message translates to:
+  /// **'Comando'**
+  String get serverAppsInspectCommand;
+
+  /// No description provided for @serverAppsInspectHealth.
+  ///
+  /// In es, this message translates to:
+  /// **'Salud'**
+  String get serverAppsInspectHealth;
+
+  /// No description provided for @serverAppsInspectEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay detalles disponibles.'**
+  String get serverAppsInspectEmpty;
+
+  /// No description provided for @serverAppsRevealSecrets.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar valores'**
+  String get serverAppsRevealSecrets;
+
+  /// No description provided for @serverAppsHideSecrets.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar valores'**
+  String get serverAppsHideSecrets;
+
+  /// No description provided for @serverAppsCopyAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar'**
+  String get serverAppsCopyAction;
+
+  /// No description provided for @serverAppsCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiado.'**
+  String get serverAppsCopied;
+
+  /// No description provided for @containerStatusRunning.
+  ///
+  /// In es, this message translates to:
+  /// **'Activo'**
+  String get containerStatusRunning;
+
+  /// No description provided for @containerStatusExited.
+  ///
+  /// In es, this message translates to:
+  /// **'Detenido'**
+  String get containerStatusExited;
+
+  /// No description provided for @containerStatusRestarting.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciando'**
+  String get containerStatusRestarting;
+
+  /// No description provided for @containerStatusPaused.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausado'**
+  String get containerStatusPaused;
+
+  /// No description provided for @containerStatusError.
+  ///
+  /// In es, this message translates to:
+  /// **'Error'**
+  String get containerStatusError;
+
+  /// No description provided for @containerStatusUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Desconocido'**
+  String get containerStatusUnknown;
+
+  /// No description provided for @containerStartAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Iniciar'**
+  String get containerStartAction;
+
+  /// No description provided for @containerStopAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Detener'**
+  String get containerStopAction;
+
+  /// No description provided for @containerRestartAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar'**
+  String get containerRestartAction;
+
+  /// No description provided for @containerShellAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir shell'**
+  String get containerShellAction;
+
+  /// No description provided for @containerLogsAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver logs'**
+  String get containerLogsAction;
+
+  /// No description provided for @containerConfirmStop.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Detener «{name}»? Si es un servicio crítico, puede dejar de responder.'**
+  String containerConfirmStop(String name);
+
+  /// No description provided for @containerConfirmRestart.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Reiniciar «{name}»? Habrá unos segundos sin servicio.'**
+  String containerConfirmRestart(String name);
+
+  /// No description provided for @containerLogsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Logs de {name}'**
+  String containerLogsTitle(String name);
+
+  /// No description provided for @containerLogsFilterHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Filtrar (p. ej. error, warn)'**
+  String get containerLogsFilterHint;
+
+  /// No description provided for @containerLogsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'El contenedor no tiene logs recientes.'**
+  String get containerLogsEmpty;
+
+  /// No description provided for @containerLogsLive.
+  ///
+  /// In es, this message translates to:
+  /// **'En directo'**
+  String get containerLogsLive;
+
+  /// No description provided for @containerLogsStopped.
+  ///
+  /// In es, this message translates to:
+  /// **'Transmisión detenida'**
+  String get containerLogsStopped;
+
+  /// No description provided for @containerLogsWaiting.
+  ///
+  /// In es, this message translates to:
+  /// **'Esperando salida…'**
+  String get containerLogsWaiting;
+
+  /// No description provided for @containerLogsCopyAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar'**
+  String get containerLogsCopyAction;
+
+  /// No description provided for @containerLogsClearAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Limpiar'**
+  String get containerLogsClearAction;
+
+  /// No description provided for @containerLogsCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Logs copiados.'**
+  String get containerLogsCopied;
+
+  /// No description provided for @serverAppsActionFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'La operación falló en el servidor.'**
+  String get serverAppsActionFailed;
+
+  /// No description provided for @serverAppsSudoRequired.
+  ///
+  /// In es, this message translates to:
+  /// **'Este servidor necesita sudo para Docker. Se pedirá la contraseña al ejecutar acciones.'**
+  String get serverAppsSudoRequired;
 }
 
 class _AppLocalizationsDelegate

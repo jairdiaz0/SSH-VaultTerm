@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
@@ -141,7 +143,7 @@ class _Toolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Container(
-      height: 36,
+      height: 48,
       padding: const EdgeInsets.only(left: 8, right: 4),
       decoration: BoxDecoration(
         border: Border(
@@ -153,53 +155,75 @@ class _Toolbar extends StatelessWidget {
           const Icon(AppIcons.folder, size: 16),
           const SizedBox(width: 6),
           Text(l10n.filesTab, style: const TextStyle(fontSize: 12)),
-          const Spacer(),
-          IconButton(
-            key: const Key('sftp-back'),
-            tooltip: l10n.backAction,
-            icon: const Icon(AppIcons.back, size: 16),
-            onPressed: controller.canGoBack ? controller.back : null,
-          ),
-          IconButton(
-            key: const Key('sftp-forward'),
-            tooltip: l10n.forwardAction,
-            icon: const Icon(AppIcons.forward, size: 16),
-            onPressed: controller.canGoForward ? controller.forward : null,
-          ),
-          IconButton(
-            key: const Key('sftp-up'),
-            tooltip: l10n.upOneLevelAction,
-            icon: const Icon(AppIcons.up, size: 16),
-            onPressed: controller.up,
-          ),
-          IconButton(
-            key: const Key('sftp-refresh'),
-            tooltip: l10n.refreshAction,
-            icon: const Icon(AppIcons.refresh, size: 16),
-            onPressed: controller.refresh,
-          ),
-          IconButton(
-            key: const Key('sftp-hidden-toggle'),
-            tooltip: controller.showHidden
-                ? l10n.hideHiddenAction
-                : l10n.showHiddenAction,
-            icon: Icon(
-              controller.showHidden ? AppIcons.eyeOff : AppIcons.eye,
-              size: 16,
+          const SizedBox(width: 8),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      key: const Key('sftp-back'),
+                      tooltip: l10n.backAction,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(AppIcons.back, size: 16),
+                      onPressed: controller.canGoBack ? controller.back : null,
+                    ),
+                    IconButton(
+                      key: const Key('sftp-forward'),
+                      tooltip: l10n.forwardAction,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(AppIcons.forward, size: 16),
+                      onPressed: controller.canGoForward
+                          ? controller.forward
+                          : null,
+                    ),
+                    IconButton(
+                      key: const Key('sftp-up'),
+                      tooltip: l10n.upOneLevelAction,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(AppIcons.up, size: 16),
+                      onPressed: controller.up,
+                    ),
+                    IconButton(
+                      key: const Key('sftp-refresh'),
+                      tooltip: l10n.refreshAction,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(AppIcons.refresh, size: 16),
+                      onPressed: controller.refresh,
+                    ),
+                    IconButton(
+                      key: const Key('sftp-hidden-toggle'),
+                      tooltip: controller.showHidden
+                          ? l10n.hideHiddenAction
+                          : l10n.showHiddenAction,
+                      visualDensity: VisualDensity.compact,
+                      icon: Icon(
+                        controller.showHidden ? AppIcons.eyeOff : AppIcons.eye,
+                        size: 16,
+                      ),
+                      onPressed: controller.toggleHidden,
+                    ),
+                    IconButton(
+                      key: const Key('sftp-new-folder'),
+                      tooltip: l10n.sftpNewFolderTitle,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(AppIcons.folderPlus, size: 16),
+                      onPressed: () => _createFolder(context, controller),
+                    ),
+                    IconButton(
+                      key: const Key('sftp-upload'),
+                      tooltip: l10n.uploadAction,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(AppIcons.upload, size: 16),
+                      onPressed: () => _pickAndUpload(controller),
+                    ),
+                  ],
+                ),
+              ),
             ),
-            onPressed: controller.toggleHidden,
-          ),
-          IconButton(
-            key: const Key('sftp-new-folder'),
-            tooltip: l10n.sftpNewFolderTitle,
-            icon: const Icon(AppIcons.folderPlus, size: 16),
-            onPressed: () => _createFolder(context, controller),
-          ),
-          IconButton(
-            key: const Key('sftp-upload'),
-            tooltip: l10n.uploadAction,
-            icon: const Icon(AppIcons.upload, size: 16),
-            onPressed: () => _pickAndUpload(controller),
           ),
         ],
       ),
@@ -381,6 +405,9 @@ class _EntryRowState extends State<_EntryRow> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final touch =
+        Theme.of(context).platform == TargetPlatform.android ||
+        Theme.of(context).platform == TargetPlatform.iOS;
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
@@ -395,74 +422,87 @@ class _EntryRowState extends State<_EntryRow> {
           onTap: entry.isDirectory
               ? () => controller.open(entry.path)
               : () => _download(context, controller, entry),
-          child: SizedBox(
-            height: _rowHeight,
-            child: Row(
-              children: [
-                const SizedBox(width: 10),
-                Icon(
-                  entry.isDirectory ? AppIcons.folder : AppIcons.file,
-                  size: 14,
-                  color: entry.isDirectory
-                      ? context.colors.primary
-                      : context.colors.onSurfaceVariant,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    entry.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                ),
-                SizedBox(
-                  width: 80,
-                  child: Text(
-                    entry.isDirectory ? '—' : formatBytes(entry.size),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ),
-                SizedBox(
-                  width: 84,
-                  child: Text(
-                    entry.permissions,
-                    style: TextStyle(
-                      fontFamily: AppTheme.monoFamily,
-                      fontSize: 10,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final wide = constraints.maxWidth >= 560;
+              return SizedBox(
+                height: touch ? 46 : _rowHeight,
+                child: Row(
+                  children: [
+                    const SizedBox(width: 10),
+                    Icon(
+                      entry.isDirectory ? AppIcons.folder : AppIcons.file,
+                      size: 14,
+                      color: entry.isDirectory
+                          ? context.colors.primary
+                          : context.colors.onSurfaceVariant,
                     ),
-                  ),
-                ),
-                SizedBox(
-                  width: 116,
-                  child: Text(
-                    formatRemoteDate(entry.modifiedAt),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ),
-                PopupMenuButton<String>(
-                  key: Key('sftp-entry-menu-${entry.name}'),
-                  tooltip: l10n.moreActions,
-                  icon: const Icon(AppIcons.more, size: 14),
-                  onSelected: (value) => _onMenu(context, value),
-                  itemBuilder: (_) => [
-                    if (!entry.isDirectory)
-                      PopupMenuItem(
-                        value: 'download',
-                        child: Text(l10n.downloadAction),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        entry.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 12),
                       ),
-                    PopupMenuItem(
-                      value: 'rename',
-                      child: Text(l10n.renameTitle),
                     ),
-                    PopupMenuItem(
-                      value: 'delete',
-                      child: Text(l10n.deleteAction),
+                    SizedBox(
+                      width: wide ? 80 : 64,
+                      child: Text(
+                        entry.isDirectory ? '—' : formatBytes(entry.size),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                    if (wide)
+                      SizedBox(
+                        width: 84,
+                        child: Text(
+                          entry.permissions,
+                          style: TextStyle(
+                            fontFamily: AppTheme.monoFamily,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ),
+                    if (wide)
+                      SizedBox(
+                        width: 116,
+                        child: Text(
+                          formatRemoteDate(entry.modifiedAt),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    PopupMenuButton<String>(
+                      key: Key('sftp-entry-menu-${entry.name}'),
+                      tooltip: l10n.moreActions,
+                      icon: const Icon(AppIcons.more, size: 14),
+                      onSelected: (value) => _onMenu(context, value),
+                      itemBuilder: (_) => [
+                        if (!entry.isDirectory && _isTextFile(entry.name))
+                          PopupMenuItem(
+                            key: Key('sftp-edit-menu-${entry.name}'),
+                            value: 'edit',
+                            child: Text(l10n.editAction),
+                          ),
+                        if (!entry.isDirectory)
+                          PopupMenuItem(
+                            value: 'download',
+                            child: Text(l10n.downloadAction),
+                          ),
+                        PopupMenuItem(
+                          value: 'rename',
+                          child: Text(l10n.renameTitle),
+                        ),
+                        PopupMenuItem(
+                          value: 'delete',
+                          child: Text(l10n.deleteAction),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
         ),
       ),
@@ -472,6 +512,8 @@ class _EntryRowState extends State<_EntryRow> {
   Future<void> _onMenu(BuildContext context, String value) async {
     final l10n = AppLocalizations.of(context);
     switch (value) {
+      case 'edit':
+        await _edit(context);
       case 'download':
         await _download(context, controller, entry);
       case 'rename':
@@ -498,6 +540,30 @@ class _EntryRowState extends State<_EntryRow> {
     }
   }
 
+  Future<void> _edit(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    if (entry.size > SftpController.maxEditableBytes) {
+      _snack(context, l10n.sftpEditTooLarge);
+      return;
+    }
+    final content = await controller.readText(entry);
+    if (!context.mounted) return;
+    if (content == null) {
+      _snack(context, l10n.errorSftpFailure);
+      return;
+    }
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (_) => _TextEditorDialog(
+        title: l10n.sftpEditTitle(entry.name),
+        initial: content,
+        onSave: (value) => controller.writeText(entry, value),
+      ),
+    );
+    if (!context.mounted || saved != true) return;
+    _snack(context, l10n.sftpEditSaved);
+  }
+
   Future<void> _download(
     BuildContext context,
     SftpController controller,
@@ -509,6 +575,129 @@ class _EntryRowState extends State<_EntryRow> {
     await controller.downloadTo(entry, directory);
     if (!context.mounted) return;
     _snack(context, l10n.sftpDownloadStarted);
+  }
+}
+
+/// Extensions whose remote files the quick editor will open as text.
+const _editableExtensions = <String>{
+  'env',
+  'yml',
+  'yaml',
+  'conf',
+  'cfg',
+  'json',
+  'ini',
+  'toml',
+  'txt',
+  'log',
+  'sh',
+  'service',
+  'properties',
+  'xml',
+  'md',
+};
+
+bool _isTextFile(String name) {
+  final dot = name.lastIndexOf('.');
+  if (dot <= 0 || dot == name.length - 1) return false;
+  return _editableExtensions.contains(name.substring(dot + 1).toLowerCase());
+}
+
+/// Small in-app text editor with a single save action.
+class _TextEditorDialog extends StatefulWidget {
+  const _TextEditorDialog({
+    required this.title,
+    required this.initial,
+    required this.onSave,
+  });
+
+  final String title;
+  final String initial;
+  final Future<bool> Function(String content) onSave;
+
+  @override
+  State<_TextEditorDialog> createState() => _TextEditorDialogState();
+}
+
+class _TextEditorDialogState extends State<_TextEditorDialog> {
+  late final TextEditingController _content = TextEditingController(
+    text: widget.initial,
+  );
+  bool _busy = false;
+  bool _error = false;
+
+  @override
+  void dispose() {
+    _content.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    setState(() {
+      _busy = true;
+      _error = false;
+    });
+    final ok = await widget.onSave(_content.text);
+    if (!mounted) return;
+    if (!ok) {
+      setState(() {
+        _busy = false;
+        _error = true;
+      });
+      return;
+    }
+    Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(widget.title),
+      content: SizedBox(
+        width: math.min(640, MediaQuery.sizeOf(context).width - 80),
+        height: math.min(460, MediaQuery.sizeOf(context).height - 220),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: TextField(
+                key: const Key('sftp-editor-field'),
+                controller: _content,
+                maxLines: null,
+                expands: true,
+                textAlignVertical: TextAlignVertical.top,
+                style: TextStyle(
+                  fontFamily: AppTheme.monoFamily,
+                  fontSize: 12,
+                  height: 1.4,
+                ),
+                decoration: const InputDecoration(border: OutlineInputBorder()),
+              ),
+            ),
+            if (_error)
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: Text(
+                  l10n.errorSftpFailure,
+                  style: TextStyle(color: context.colors.error, fontSize: 12),
+                ),
+              ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const Key('sftp-editor-save'),
+          onPressed: _busy ? null : _save,
+          child: Text(l10n.saveAction),
+        ),
+      ],
+    );
   }
 }
 
@@ -569,8 +758,8 @@ class _TextPromptDialogState extends State<_TextPromptDialog> {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
       title: Text(widget.title),
-      content: SizedBox(
-        width: 360,
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
         child: TextField(
           key: const Key('sftp-text-field'),
           controller: _text,

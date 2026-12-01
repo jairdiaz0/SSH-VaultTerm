@@ -319,6 +319,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sftpDownloadStarted => 'Descarga en curso.';
 
   @override
+  String sftpEditTitle(String name) {
+    return 'Editar $name';
+  }
+
+  @override
+  String get sftpEditSaved => 'Archivo guardado.';
+
+  @override
+  String get sftpEditTooLarge =>
+      'El archivo es demasiado grande para editarlo aquí (máximo 1 MB).';
+
+  @override
+  String get sftpEditBinary => 'No se puede mostrar este archivo como texto.';
+
+  @override
   String get advancedSection => 'Avanzado';
 
   @override
@@ -864,4 +879,437 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get terminalCopied => 'Texto copiado';
+
+  @override
+  String get terminalCopyAction => 'Copiar';
+
+  @override
+  String get terminalPasteAction => 'Pegar';
+
+  @override
+  String get terminalSelectAllAction => 'Seleccionar todo';
+
+  @override
+  String get terminalClearAction => 'Limpiar pantalla';
+
+  @override
+  String get terminalSearchHint => 'Buscar en el historial';
+
+  @override
+  String get terminalSearchNoResults => 'Sin coincidencias';
+
+  @override
+  String terminalSearchMatches(int current, int total) {
+    return '$current de $total';
+  }
+
+  @override
+  String get terminalSearchPrevious => 'Coincidencia anterior';
+
+  @override
+  String get terminalSearchNext => 'Coincidencia siguiente';
+
+  @override
+  String get terminalSearchClose => 'Cerrar búsqueda';
+
+  @override
+  String get terminalZoomIn => 'Aumentar tamaño de letra';
+
+  @override
+  String get terminalZoomOut => 'Reducir tamaño de letra';
+
+  @override
+  String get terminalZoomReset => 'Restablecer tamaño';
+
+  @override
+  String get terminalReadOnlyOn => 'Modo solo lectura activado';
+
+  @override
+  String get terminalReadOnlyOff => 'Modo solo lectura desactivado';
+
+  @override
+  String get terminalReadOnlyAction => 'Modo solo lectura';
+
+  @override
+  String get terminalKeyboardAction => 'Mostrar teclado';
+
+  @override
+  String get terminalReadOnlyHint =>
+      'Bloquea el teclado para solo monitorear la salida.';
+
+  @override
+  String get terminalReconnectAction => 'Reconectar';
+
+  @override
+  String get terminalCopyOnSelectLabel => 'Copiar al seleccionar';
+
+  @override
+  String get terminalCopyOnSelectHelp =>
+      'Copia el texto al portapapeles apenas lo seleccionas.';
+
+  @override
+  String get connectionFailoverSection => 'Red y encendido';
+
+  @override
+  String get connectionLocalHostLabel => 'IP local (LAN)';
+
+  @override
+  String get connectionRemoteHostLabel => 'IP remota / VPN / DDNS';
+
+  @override
+  String get connectionFailoverSwitch => 'Failover automático de red';
+
+  @override
+  String get connectionFailoverHelp =>
+      'Intenta la IP local durante 1,2 s y cambia a la remota si no responde.';
+
+  @override
+  String get connectionMacLabel => 'Dirección MAC (Wake-on-LAN)';
+
+  @override
+  String get connectionWakeOnLanSwitch => 'Mostrar botón Wake-on-LAN';
+
+  @override
+  String get connectionWakeOnLanHelp =>
+      'Envía un Magic Packet para encender el equipo físico antes de conectar.';
+
+  @override
+  String get connectionEnvironmentLabel => 'Etiqueta de entorno';
+
+  @override
+  String get connectionEnvironmentHomelab => 'Homelab';
+
+  @override
+  String get connectionEnvironmentProduction => 'Producción';
+
+  @override
+  String get connectionEnvironmentStaging => 'Pruebas';
+
+  @override
+  String get connectionEnvironmentNone => 'Sin etiqueta';
+
+  @override
+  String get wakeOnLanAction => 'Encender (WoL)';
+
+  @override
+  String wakeOnLanSent(String mac) {
+    return 'Magic Packet enviado a $mac.';
+  }
+
+  @override
+  String get wakeOnLanFailed => 'No se pudo enviar el Magic Packet.';
+
+  @override
+  String get failoverConnectedLan => 'LAN';
+
+  @override
+  String get failoverConnectedRemote => 'Remoto';
+
+  @override
+  String get criticalCommandTitle => 'Comando potencialmente destructivo';
+
+  @override
+  String get criticalCommandBody =>
+      'Vas a ejecutar un comando que puede borrar datos o apagar el servidor. Revisa el texto antes de continuar.';
+
+  @override
+  String get criticalCommandSend => 'Enviar de todas formas';
+
+  @override
+  String get criticalCommandBlocked =>
+      'Comando bloqueado por seguridad del entorno.';
+
+  @override
+  String get snippetsTitle => 'Comandos rápidos';
+
+  @override
+  String get snippetsEmpty => 'Aún no hay comandos guardados.';
+
+  @override
+  String get snippetsAddAction => 'Añadir comando';
+
+  @override
+  String get snippetsEditAction => 'Editar comando';
+
+  @override
+  String get snippetsNameLabel => 'Nombre';
+
+  @override
+  String get snippetsCommandLabel => 'Comando';
+
+  @override
+  String get snippetsRunAction => 'Ejecutar';
+
+  @override
+  String get snippetsInsertAction => 'Insertar';
+
+  @override
+  String get snippetsDeleteAction => 'Eliminar';
+
+  @override
+  String get snippetsVariableHint =>
+      'Usa variables entre doble llave para rellenarlas al ejecutar.';
+
+  @override
+  String snippetsMissingVariable(String name) {
+    return 'Completa la variable «$name».';
+  }
+
+  @override
+  String get serverAppsTab => 'Servidor / Apps';
+
+  @override
+  String get serverAppsNoDocker => 'Este servidor no tiene Docker instalado.';
+
+  @override
+  String get serverAppsDetecting => 'Detectando Docker…';
+
+  @override
+  String get serverAppsMetricsUnavailable =>
+      'El servidor no expone métricas de hardware.';
+
+  @override
+  String get serverAppsRefresh => 'Actualizar';
+
+  @override
+  String get serverAppsPollingPaused => 'Métricas en pausa';
+
+  @override
+  String serverAppsLastUpdate(String time) {
+    return 'Actualizado $time';
+  }
+
+  @override
+  String get serverAppsCpuLabel => 'CPU';
+
+  @override
+  String get serverAppsMemoryLabel => 'RAM';
+
+  @override
+  String get serverAppsTempLabel => 'Temp';
+
+  @override
+  String get serverAppsDiskLabel => 'Disco';
+
+  @override
+  String get serverAppsUnavailable => 'No disponible';
+
+  @override
+  String get serverAppsOtherContainers => 'Sin proyecto';
+
+  @override
+  String get serverAppsNoContainers => 'No hay contenedores.';
+
+  @override
+  String get serverAppsEmptyFiltered =>
+      'Ningún contenedor coincide con la búsqueda.';
+
+  @override
+  String get serverAppsSearchHint => 'Buscar por nombre o imagen';
+
+  @override
+  String get serverAppsClearSearch => 'Limpiar búsqueda';
+
+  @override
+  String get serverAppsFilterAll => 'Todos';
+
+  @override
+  String get serverAppsFilterRunning => 'Activos';
+
+  @override
+  String get serverAppsFilterStopped => 'Detenidos';
+
+  @override
+  String serverAppsContainerCount(int count) {
+    return '$count contenedores';
+  }
+
+  @override
+  String get serverAppsPruneImagesAction => 'Liberar imágenes';
+
+  @override
+  String get serverAppsPruneImagesConfirm =>
+      'Se eliminarán las imágenes sin usar. ¿Continuar?';
+
+  @override
+  String get serverAppsPruneSystemAction => 'Limpieza del sistema';
+
+  @override
+  String get serverAppsPruneSystemConfirm =>
+      'Se eliminarán contenedores detenidos, redes sin usar, imágenes colgantes y caché de compilación. Los volúmenes no se tocan. ¿Continuar?';
+
+  @override
+  String get serverAppsPruneDone => 'Espacio liberado.';
+
+  @override
+  String serverAppsPruneReclaimable(String size) {
+    return 'Recuperable: $size';
+  }
+
+  @override
+  String get serverAppsTunnelsAction => 'Túneles locales';
+
+  @override
+  String serverAppsTunnelsTitle(String name) {
+    return 'Túneles de $name';
+  }
+
+  @override
+  String get serverAppsTunnelOpen => 'Abrir túnel';
+
+  @override
+  String get serverAppsTunnelClose => 'Cerrar túnel';
+
+  @override
+  String get serverAppsTunnelOrigin => 'Origen';
+
+  @override
+  String get serverAppsTunnelDestination => 'Destino';
+
+  @override
+  String get serverAppsTunnelCopy => 'Copiar URL';
+
+  @override
+  String get serverAppsTunnelCopied => 'URL copiada.';
+
+  @override
+  String get serverAppsTunnelFailed => 'No se pudo abrir el túnel.';
+
+  @override
+  String get serverAppsTunnelNoPorts => 'Este contenedor no publica puertos.';
+
+  @override
+  String get serverAppsDetailsAction => 'Detalles';
+
+  @override
+  String get serverAppsStatsAction => 'Métricas';
+
+  @override
+  String get serverAppsStatsLoading => 'Cargando métricas…';
+
+  @override
+  String serverAppsInspectTitle(String name) {
+    return 'Detalles de $name';
+  }
+
+  @override
+  String get serverAppsInspectImage => 'Imagen';
+
+  @override
+  String get serverAppsInspectEnv => 'Variables de entorno';
+
+  @override
+  String get serverAppsInspectMounts => 'Montajes';
+
+  @override
+  String get serverAppsInspectNetworks => 'Redes';
+
+  @override
+  String get serverAppsInspectPorts => 'Puertos';
+
+  @override
+  String get serverAppsInspectLabels => 'Etiquetas';
+
+  @override
+  String get serverAppsInspectCommand => 'Comando';
+
+  @override
+  String get serverAppsInspectHealth => 'Salud';
+
+  @override
+  String get serverAppsInspectEmpty => 'No hay detalles disponibles.';
+
+  @override
+  String get serverAppsRevealSecrets => 'Mostrar valores';
+
+  @override
+  String get serverAppsHideSecrets => 'Ocultar valores';
+
+  @override
+  String get serverAppsCopyAction => 'Copiar';
+
+  @override
+  String get serverAppsCopied => 'Copiado.';
+
+  @override
+  String get containerStatusRunning => 'Activo';
+
+  @override
+  String get containerStatusExited => 'Detenido';
+
+  @override
+  String get containerStatusRestarting => 'Reiniciando';
+
+  @override
+  String get containerStatusPaused => 'Pausado';
+
+  @override
+  String get containerStatusError => 'Error';
+
+  @override
+  String get containerStatusUnknown => 'Desconocido';
+
+  @override
+  String get containerStartAction => 'Iniciar';
+
+  @override
+  String get containerStopAction => 'Detener';
+
+  @override
+  String get containerRestartAction => 'Reiniciar';
+
+  @override
+  String get containerShellAction => 'Abrir shell';
+
+  @override
+  String get containerLogsAction => 'Ver logs';
+
+  @override
+  String containerConfirmStop(String name) {
+    return '¿Detener «$name»? Si es un servicio crítico, puede dejar de responder.';
+  }
+
+  @override
+  String containerConfirmRestart(String name) {
+    return '¿Reiniciar «$name»? Habrá unos segundos sin servicio.';
+  }
+
+  @override
+  String containerLogsTitle(String name) {
+    return 'Logs de $name';
+  }
+
+  @override
+  String get containerLogsFilterHint => 'Filtrar (p. ej. error, warn)';
+
+  @override
+  String get containerLogsEmpty => 'El contenedor no tiene logs recientes.';
+
+  @override
+  String get containerLogsLive => 'En directo';
+
+  @override
+  String get containerLogsStopped => 'Transmisión detenida';
+
+  @override
+  String get containerLogsWaiting => 'Esperando salida…';
+
+  @override
+  String get containerLogsCopyAction => 'Copiar';
+
+  @override
+  String get containerLogsClearAction => 'Limpiar';
+
+  @override
+  String get containerLogsCopied => 'Logs copiados.';
+
+  @override
+  String get serverAppsActionFailed => 'La operación falló en el servidor.';
+
+  @override
+  String get serverAppsSudoRequired =>
+      'Este servidor necesita sudo para Docker. Se pedirá la contraseña al ejecutar acciones.';
 }

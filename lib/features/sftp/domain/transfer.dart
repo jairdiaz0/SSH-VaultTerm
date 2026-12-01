@@ -69,6 +69,12 @@ abstract interface class SftpGateway {
   Future<void> createDirectory(String path);
   Future<void> rename(String from, String to);
   Future<void> remove(String path, {bool recursive = true});
+
+  /// Reads a small remote text file (UTF-8, malformed bytes tolerated).
+  Future<String> readText(String path);
+
+  /// Overwrites a remote text file with [content].
+  Future<void> writeText(String path, String content);
   Future<void> upload({
     required File local,
     required String remote,

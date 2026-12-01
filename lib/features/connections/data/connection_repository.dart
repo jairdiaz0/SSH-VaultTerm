@@ -59,10 +59,14 @@ class ConnectionRepository {
 
   void update(Connection connection) {
     _requireCollection(connection.collectionId);
+    final row = connection.toRow();
     _db.execute(
       'UPDATE connections SET collection_id = ?, name = ?, hostname = ?, port = ?, '
       'username = ?, auth_type = ?, connection_type = ?, credential_id = ?, '
-      'description = ?, tags = ?, favorite = ?, position = ?, updated_at = ? '
+      'description = ?, tags = ?, favorite = ?, position = ?, updated_at = ?, '
+      'local_hostname = ?, remote_hostname = ?, mac_address = ?, '
+      'environment_tag = ?, enable_failover = ?, enable_wake_on_lan = ?, '
+      'copy_on_select = ?, read_only_mode = ? '
       'WHERE id = ?',
       [
         connection.collectionId,
@@ -74,10 +78,18 @@ class ConnectionRepository {
         connection.connectionType.name,
         connection.credentialId,
         connection.description,
-        connection.toRow()['tags'],
+        row['tags'],
         connection.favorite ? 1 : 0,
         connection.position,
         connection.updatedAt.millisecondsSinceEpoch,
+        connection.localHostname,
+        connection.remoteHostname,
+        connection.macAddress,
+        connection.environmentTag,
+        connection.enableFailover ? 1 : 0,
+        connection.enableWakeOnLan ? 1 : 0,
+        connection.copyOnSelect ? 1 : 0,
+        connection.readOnlyMode ? 1 : 0,
         connection.id,
       ],
     );

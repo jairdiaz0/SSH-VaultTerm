@@ -1,12 +1,14 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:xterm/xterm.dart';
 
 import '../../../app/app_services.dart';
 import '../../../app/profile_session.dart';
 import '../../../core/errors/app_exception.dart';
 import '../../../shared/models/connection.dart';
+import '../../server_apps/presentation/server_apps_controller.dart';
 import '../../sftp/data/sftp_service.dart';
 import '../../sftp/presentation/sftp_controller.dart';
 import '../../ssh/data/ssh_connection.dart';
@@ -30,11 +32,14 @@ class WorkspaceController extends ChangeNotifier {
   SshConnection? _ssh;
   RemoteTerminal? _terminal;
   SftpController? _sftp;
+  ServerAppsController? _serverApps;
   SshConnectionStatus _status = SshConnectionStatus.disconnected;
   AppErrorCode? _errorCode;
   AppErrorCode? _sftpErrorCode;
   HostKeyChallenge? _lastChallenge;
   bool _disposed = false;
+  bool _readOnly = false;
+  bool _showServerApps = false;
 
   Connection? get connection => _connection;
   SshConnection? get ssh => _ssh;
@@ -42,6 +47,27 @@ class WorkspaceController extends ChangeNotifier {
   SftpController? get sftp => _sftp;
   SshConnectionStatus get status => _status;
   AppErrorCode? get errorCode => _errorCode;
+
+  /// Docker controller. Created for SSH sessions; null until connected.
+  ServerAppsController? get serverApps => _serverApps;
+
+  /// Whether the workspace shows the "Servidor / Apps" panel instead of the
+  /// terminal.
+  bool get showServerApps => _showServerApps;
+
+  void setShowServerApps(bool value) {
+    if (_showServerApps == value) return;
+    _showServerApps = value;
+    _notify();
+  }
+
+  /// Read-only monitoring mode: blocks keyboard input to the remote shell.
+  bool get readOnly => _readOnly;
+  set readOnly(bool value) {
+    if (_readOnly == value) return;
+    _readOnly = value;
+    _notify();
+  }
 
   /// Set when the SSH connection works but the SFTP subsystem did not open.
   AppErrorCode? get sftpErrorCode => _sftpErrorCode;
@@ -69,6 +95,7 @@ class WorkspaceController extends ChangeNotifier {
   }) async {
     await close();
     _connection = connection;
+    _readOnly = connection.readOnlyMode;
     _errorCode = null;
     _sftpErrorCode = null;
     _setStatus(SshConnectionStatus.connecting);
@@ -101,6 +128,11 @@ class WorkspaceController extends ChangeNotifier {
             unawaited(_endSession());
             return;
           }
+          // One cheap detection call decides whether the "Servidor / Apps" tab
+          // is offered at all. Polling starts only when the user opens it.
+          _serverApps = ServerAppsController(ssh: ssh, connection: connection)
+            ..addListener(_onServerAppsChanged);
+          unawaited(_serverApps!.detect());
         case ConnectionType.sftp:
           final sftp = SftpController(gateway: await SftpService.open(ssh));
           await sftp.initialize();
@@ -138,6 +170,12 @@ class WorkspaceController extends ChangeNotifier {
   void sendTerminal(String data) => _terminal?.send(data);
 
   Future<void> _releaseResources() async {
+    final serverApps = _serverApps;
+    _serverApps = null;
+    _showServerApps = false;
+    serverApps?.removeListener(_onServerAppsChanged);
+    serverApps?.dispose();
+
     final sftp = _sftp;
     _sftp = null;
     _sftpErrorCode = null;
@@ -183,8 +221,19 @@ class WorkspaceController extends ChangeNotifier {
     _notify();
   }
 
+  void _onServerAppsChanged() => _notify();
+
   void _notify() {
     if (_disposed) return;
+    // A listener can fire from a widget built inside a LayoutBuilder; notifying
+    // in the middle of the build phase would throw. Defer to the next frame.
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (!_disposed) notifyListeners();
+      });
+      return;
+    }
     notifyListeners();
   }
 

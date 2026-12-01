@@ -23,6 +23,9 @@ Connection _connection({
   AuthenticationType authType = AuthenticationType.password,
   String hostname = 'example.com',
   int port = 22,
+  bool enableFailover = false,
+  String? localHostname,
+  String? remoteHostname,
 }) => Connection(
   id: id,
   name: 'Server',
@@ -34,6 +37,9 @@ Connection _connection({
   position: 0,
   createdAt: DateTime.utc(2026, 1, 1),
   updatedAt: DateTime.utc(2026, 1, 1),
+  enableFailover: enableFailover,
+  localHostname: localHostname,
+  remoteHostname: remoteHostname,
 );
 
 void main() {
@@ -76,6 +82,83 @@ void main() {
         credentialId: id,
         secret: CredentialSecret(password: value),
       );
+
+  test('failover tries the local host, the primary, then the remote', () async {
+    await storePassword('pw');
+    final tried = <String>[];
+    final subject = service(
+      openSocket: (host, port, {timeout}) async {
+        tried.add(host);
+        throw const SocketException('unreachable');
+      },
+    );
+
+    await expectLater(
+      subject.connect(
+        _connection(
+          hostname: 'lan.example.com',
+          enableFailover: true,
+          localHostname: '192.168.1.50',
+          remoteHostname: '100.64.0.1',
+        ),
+        confirmHostKey: (_) async => true,
+      ),
+      throwsA(isA<AppException>()),
+    );
+
+    expect(tried, ['192.168.1.50', 'lan.example.com', '100.64.0.1']);
+  });
+
+  test('without failover only the primary host is tried', () async {
+    await storePassword('pw');
+    final tried = <String>[];
+    final subject = service(
+      openSocket: (host, port, {timeout}) async {
+        tried.add(host);
+        throw const SocketException('unreachable');
+      },
+    );
+
+    await expectLater(
+      subject.connect(
+        _connection(
+          hostname: 'lan.example.com',
+          localHostname: '192.168.1.50',
+          remoteHostname: '100.64.0.1',
+        ),
+        confirmHostKey: (_) async => true,
+      ),
+      throwsA(isA<AppException>()),
+    );
+
+    expect(tried, ['lan.example.com']);
+  });
+
+  test('failover skips endpoints that duplicate the primary', () async {
+    await storePassword('pw');
+    final tried = <String>[];
+    final subject = service(
+      openSocket: (host, port, {timeout}) async {
+        tried.add(host);
+        throw const SocketException('unreachable');
+      },
+    );
+
+    await expectLater(
+      subject.connect(
+        _connection(
+          hostname: '100.64.0.1',
+          enableFailover: true,
+          localHostname: '100.64.0.1',
+          remoteHostname: '100.64.0.1',
+        ),
+        confirmHostKey: (_) async => true,
+      ),
+      throwsA(isA<AppException>()),
+    );
+
+    expect(tried, ['100.64.0.1']);
+  });
 
   test('refuses to connect without a credential id', () async {
     var opened = 0;

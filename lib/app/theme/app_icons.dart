@@ -53,6 +53,34 @@ abstract final class AppIcons {
   static const eyeOff = LucideIcons.eyeOff;
   static const delete = LucideIcons.trash2;
   static const offline = LucideIcons.cloudOff;
+
+  // Server / apps panel.
+  static const cpu = LucideIcons.cpu;
+  static const memory = LucideIcons.memoryStick;
+  static const thermometer = LucideIcons.thermometer;
+  static const disk = LucideIcons.hardDrive;
+  static const gauge = LucideIcons.gauge;
+  static const server = LucideIcons.server;
+  static const container = LucideIcons.container;
+  static const layers = LucideIcons.layers;
+  static const blocks = LucideIcons.blocks;
+  static const package = LucideIcons.package;
+  static const play = LucideIcons.play;
+  static const stop = LucideIcons.square;
+  static const circlePlay = LucideIcons.circlePlay;
+  static const circleStop = LucideIcons.circleStop;
+  static const restart = LucideIcons.rotateCw;
+  static const logs = LucideIcons.scrollText;
+  static const copy = LucideIcons.copy;
+  static const chevronDown = LucideIcons.chevronDown;
+  static const chevronRight = LucideIcons.chevronRight;
+  static const link = LucideIcons.link;
+  static const externalLink = LucideIcons.externalLink;
+  static const activity = LucideIcons.activity;
+  static const filter = LucideIcons.listFilter;
+  static const plug = LucideIcons.plug;
+  static const shieldCheck = LucideIcons.shieldCheck;
+  static const arrowUpRight = LucideIcons.arrowUpRight;
 }
 
 /// Consistent icon sizes.

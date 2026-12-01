@@ -89,6 +89,12 @@ class SshConnection {
     );
   }
 
+  /// Opens a command channel without draining it, for live output such as
+  /// `docker logs -f`. The caller owns the session and must close it.
+  ///
+  /// Nothing is logged: the stream goes straight to the caller.
+  Future<SSHSession> startCommand(String command) => client.execute(command);
+
   /// Closes every channel and the transport, in that order, and reports
   /// [SshConnectionStatus.disconnected].
   Future<void> close() async {

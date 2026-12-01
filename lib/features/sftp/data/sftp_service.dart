@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -143,6 +144,33 @@ class SftpService implements SftpGateway {
       await sink.flush();
     } finally {
       await sink.close();
+      await file.close();
+    }
+  });
+
+  @override
+  Future<String> readText(String path) => _guard(() async {
+    final file = await _client.open(path, mode: SftpFileOpenMode.read);
+    try {
+      final bytes = await file.readBytes();
+      return utf8.decode(bytes, allowMalformed: true);
+    } finally {
+      await file.close();
+    }
+  });
+
+  @override
+  Future<void> writeText(String path, String content) => _guard(() async {
+    final file = await _client.open(
+      path,
+      mode:
+          SftpFileOpenMode.create |
+          SftpFileOpenMode.write |
+          SftpFileOpenMode.truncate,
+    );
+    try {
+      await file.writeBytes(Uint8List.fromList(utf8.encode(content)));
+    } finally {
       await file.close();
     }
   });

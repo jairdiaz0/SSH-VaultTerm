@@ -152,6 +152,33 @@ class SftpController extends ChangeNotifier {
     await queue.start();
   }
 
+  /// Largest file the in-app editor will open, to keep it responsive.
+  static const maxEditableBytes = 1024 * 1024;
+
+  /// Reads a remote text file for preview/editing, or null when it is too big
+  /// or unreadable.
+  Future<String?> readText(RemoteEntry entry) async {
+    if (entry.size > maxEditableBytes) return null;
+    try {
+      return await gateway.readText(entry.path);
+    } catch (error) {
+      _fail(error);
+      return null;
+    }
+  }
+
+  /// Overwrites [entry] with [content]. Refreshes so the size column updates.
+  Future<bool> writeText(RemoteEntry entry, String content) async {
+    try {
+      await gateway.writeText(entry.path, content);
+      await refresh();
+      return true;
+    } catch (error) {
+      _fail(error);
+      return false;
+    }
+  }
+
   Future<void> _navigate(String path, {bool pushHistory = true}) async {
     _loading = true;
     _errorCode = null;
